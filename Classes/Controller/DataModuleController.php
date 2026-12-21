@@ -34,9 +34,7 @@ use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Localization\LanguageService;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Utility\PathUtility;
 use TYPO3\CMS\Core\Utility\VersionNumberUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
@@ -610,10 +608,7 @@ class DataModuleController extends ActionController
      */
     protected function loadResources(): void
     {
-        $publicResourcesPath = PathUtility::getAbsoluteWebPath(
-            ExtensionManagementUtility::extPath('external_import') . 'Resources/Public/'
-        );
-        $this->pageRenderer->addCssFile($publicResourcesPath . 'StyleSheet/ExternalImport.css');
+        $this->pageRenderer->addCssFile('EXT:external_import/Resources/Public/StyleSheet/ExternalImport.css');
         $this->pageRenderer->loadJavaScriptModule('@cobweb/externalimport/data-module.js');
         $this->pageRenderer->loadJavaScriptModule('@cobweb/externalimport-contribs/datatables.min.js');
         $this->pageRenderer->addInlineLanguageLabelFile('EXT:external_import/Resources/Private/Language/JavaScript.xlf');
